@@ -22,6 +22,7 @@
     background: conic-gradient(from 0turn, #1e9d56, #36c26b, #93e6b0, #36c26b, #1e9d56);
     box-shadow: inset 0 0 12px rgba(255,255,255,.15), var(--shadow);}
   h1{font-size: clamp(22px, 3.5vw, 34px); margin:0}
+  .subtitle{color:var(--muted); margin:4px 0 0;}
 
   .card{
     background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 30%), var(--card);
@@ -82,12 +83,13 @@
   <header>
     <div class="logo" aria-hidden="true"></div>
     <div>
-      <h1>Bonfa Orienta - Mini Quiz</h1>
-      <!-- (messaggio solo nella prima pagina: lo spostiamo nella sezione host) -->
+      <!-- Questi testi verranno impostati via JS in base alla pagina (QR/Quiz/Result) -->
+      <h1 id="mainTitle">Bonfa Orienta - Mini Quiz</h1>
+      <p id="mainSubtitle" class="subtitle"></p>
     </div>
   </header>
 
-  <!-- HOST: mostra QR che apre il quiz su smartphone -->
+  <!-- HOST (solo qui il messaggio informativo) -->
   <section id="host" class="card host" aria-live="polite">
     <div class="hostGrid">
       <p class="host-subtitle">
@@ -113,63 +115,109 @@
     </div>
   </section>
 
-  <!-- QUIZ -->
+  <!-- QUIZ (domande dal PDF) -->
   <section id="quiz" class="card quiz">
+    <!-- L'intro richiesto per la pagina domande sarà inserito nel <header> via JS -->
     <form id="quizForm" novalidate>
       <div class="qgrid">
 
-        <!-- 1 CHIMICA -->
         <div class="q">
-          <h3>1) <strong>Chimica</strong> — Quale tra questi è un cambiamento <em>chimico</em>?</h3>
+          <h3>1) Quando qualcosa esplode nel microonde, tu…</h3>
           <div class="opts">
-            <label class="opt"><input type="radio" name="q1" value="chimico" /> Ferro che arrugginisce all’aria.</label>
-            <label class="opt"><input type="radio" name="q1" value="neutro" /> Ghiaccio che si scioglie.</label>
-            <label class="opt"><input type="radio" name="q1" value="neutro" /> Acqua che evapora.</label>
-            <label class="opt"><input type="radio" name="q1" value="biotec" /> Latte che diventa yogurt.</label>
+            <label class="opt"><input type="radio" name="q1" value="chimico" /> Corri a capire perché è successo e inizi un esperimento con altri ingredienti.</label>
+            <label class="opt"><input type="radio" name="q1" value="agronomo" /> Ti dispiace per il povero forno e pensi a come ripulire tutto con prodotti naturali.</label>
+            <label class="opt"><input type="radio" name="q1" value="zoo" /> Ti chiedi se quella “esplosione” potrebbe spaventare un cane o un gatto.</label>
+            <label class="opt"><input type="radio" name="q1" value="biotec" /> Ti incuriosisci: “E se i batteri sulla superficie si fossero moltiplicati?”</label>
           </div>
         </div>
 
-        <!-- 2 PRODUZIONI VEGETALI -->
         <div class="q">
-          <h3>2) <strong>Produzioni vegetali</strong> — Per far crescere bene una pianta in vaso, cosa è più importante controllare regolarmente?</h3>
+          <h3>2) Se potessi avere un superpotere scientifico, quale sceglieresti?</h3>
           <div class="opts">
-            <label class="opt"><input type="radio" name="q2" value="agronomo" /> Luce adeguata e irrigazione corretta.</label>
-            <label class="opt"><input type="radio" name="q2" value="neutro" /> Il rumore della stanza.</label>
-            <label class="opt"><input type="radio" name="q2" value="chimico" /> Solo il pH del suolo.</label>
-            <label class="opt"><input type="radio" name="q2" value="neutro" /> Il colore del vaso.</label>
+            <label class="opt"><input type="radio" name="q2" value="chimico" /> Trasformare qualunque cosa in una nuova sostanza.</label>
+            <label class="opt"><input type="radio" name="q2" value="agronomo" /> Far crescere piante anche nel deserto.</label>
+            <label class="opt"><input type="radio" name="q2" value="zoo" /> Parlare con gli animali.</label>
+            <label class="opt"><input type="radio" name="q2" value="biotec" /> Curare le persone con cellule create in laboratorio.</label>
           </div>
         </div>
 
-        <!-- 3 BIOTECNOLOGIE -->
         <div class="q">
-          <h3>3) <strong>Biotecnologie</strong> — Nella fermentazione dello yogurt, che cosa succede?</h3>
+          <h3>3) Il tuo posto felice è…</h3>
           <div class="opts">
-            <label class="opt"><input type="radio" name="q3" value="biotec" /> Batteri trasformano il lattosio in acido lattico.</label>
-            <label class="opt"><input type="radio" name="q3" value="neutro" /> Il lievito produce ossigeno.</label>
-            <label class="opt"><input type="radio" name="q3" value="chimico" /> Si aggiunge acido con una reazione non biologica.</label>
-            <label class="opt"><input type="radio" name="q3" value="neutro" /> Le alghe fanno fotosintesi nel latte.</label>
+            <label class="opt"><input type="radio" name="q3" value="chimico" /> Un laboratorio pieno di provette e odore di alcol.</label>
+            <label class="opt"><input type="radio" name="q3" value="agronomo" /> Un campo di grano o un orto profumato di terra e sole.</label>
+            <label class="opt"><input type="radio" name="q3" value="zoo" /> Un rifugio per animali.</label>
+            <label class="opt"><input type="radio" name="q3" value="biotec" /> Un microscopio che svela mondi invisibili.</label>
           </div>
         </div>
 
-        <!-- 4 PRODUZIONI ANIMALI -->
         <div class="q">
-          <h3>4) <strong>Produzioni animali</strong> — Qual è un semplice indicatore di benessere animale in stalla?</h3>
+          <h3>4) Cosa ti affascina di più in un film o serie TV?</h3>
           <div class="opts">
-            <label class="opt"><input type="radio" name="q4" value="zoo" /> Animali tranquilli che mangiano e si muovono normalmente.</label>
-            <label class="opt"><input type="radio" name="q4" value="neutro" /> Il colore delle pareti.</label>
-            <label class="opt"><input type="radio" name="q4" value="neutro" /> Il numero di visitatori.</label>
-            <label class="opt"><input type="radio" name="q4" value="agronomo" /> La qualità del foraggio e dell’acqua.</label>
+            <label class="opt"><input type="radio" name="q4" value="chimico" /> Gli esperimenti pazzi che cambiano il mondo.</label>
+            <label class="opt"><input type="radio" name="q4" value="agronomo" /> I paesaggi naturali e le coltivazioni futuristiche.</label>
+            <label class="opt"><input type="radio" name="q4" value="zoo" /> Gli animali parlanti o i veterinari coraggiosi.</label>
+            <label class="opt"><input type="radio" name="q4" value="biotec" /> Gli scienziati che clonano, rigenerano, creano vaccini.</label>
           </div>
         </div>
 
-        <!-- 5 NATURA/ECOLOGIA -->
         <div class="q">
-          <h3>5) <strong>Natura &amp; Ecologia</strong> — Cosa aiuta di più la biodiversità nel cortile della scuola?</h3>
+          <h3>5) Il tuo modo di risolvere un problema è…</h3>
           <div class="opts">
-            <label class="opt"><input type="radio" name="q5" value="naturalista" /> Creare un’aiuola con piante autoctone.</label>
-            <label class="opt"><input type="radio" name="q5" value="neutro" /> Tagliare l’erba ogni giorno.</label>
-            <label class="opt"><input type="radio" name="q5" value="neutro" /> Usare spesso pesticidi.</label>
-            <label class="opt"><input type="radio" name="q5" value="agronomo" /> Installare un semplice sistema di raccolta dell’acqua piovana.</label>
+            <label class="opt"><input type="radio" name="q5" value="chimico" /> Mischiare idee e soluzioni fino a trovare la formula giusta.</label>
+            <label class="opt"><input type="radio" name="q5" value="agronomo" /> Osservare, capire come funziona la natura e imitarla.</label>
+            <label class="opt"><input type="radio" name="q5" value="zoo" /> Ascoltare e prendermi cura (anche delle persone).</label>
+            <label class="opt"><input type="radio" name="q5" value="biotec" /> Analizzare i dati e trovare una spiegazione scientifica.</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <h3>6) Se fossi un oggetto di laboratorio saresti…</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q6" value="chimico" /> Una beuta piena di reazioni in corso!</label>
+            <label class="opt"><input type="radio" name="q6" value="agronomo" /> Un vaso con una pianta in crescita.</label>
+            <label class="opt"><input type="radio" name="q6" value="zoo" /> Uno stetoscopio per animali.</label>
+            <label class="opt"><input type="radio" name="q6" value="biotec" /> Un microscopio super potente.</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <h3>7) In mensa ti servono un piatto strano. Tu…</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q7" value="chimico" /> Pensi: “Chissà che reazione chimica ha causato questo colore!”.</label>
+            <label class="opt"><input type="radio" name="q7" value="agronomo" /> Ti chiedi da dove vengono gli ingredienti e se sono di stagione.</label>
+            <label class="opt"><input type="radio" name="q7" value="zoo" /> Ti domandi se il tuo cane lo mangerebbe.</label>
+            <label class="opt"><input type="radio" name="q7" value="biotec" /> Ti incuriosisce sapere quali geni rendono quel cibo così diverso.</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <h3>8) Se dovessi fare una ricerca per la scuola, sceglieresti…</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q8" value="chimico" /> Come funziona un vulcano di bicarbonato e aceto.</label>
+            <label class="opt"><input type="radio" name="q8" value="agronomo" /> Come il clima influisce sulla crescita delle piante.</label>
+            <label class="opt"><input type="radio" name="q8" value="zoo" /> Gli animali più strani del mondo e le loro cure.</label>
+            <label class="opt"><input type="radio" name="q8" value="biotec" /> Come modificare il DNA per combattere le malattie.</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <h3>9) Quando senti la parola “esperimento”, pensi subito a…</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q9" value="chimico" /> Fumo, bolle e reazioni colorate.</label>
+            <label class="opt"><input type="radio" name="q9" value="agronomo" /> Terriccio, acqua e semi che germogliano.</label>
+            <label class="opt"><input type="radio" name="q9" value="zoo" /> Cuccioli da osservare e capire.</label>
+            <label class="opt"><input type="radio" name="q9" value="biotec" /> Cellule, geni e microscopi.</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <h3>10) Cosa non può mancare nel tuo zaino ideale?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q10" value="chimico" /> Guanti e provette.</label>
+            <label class="opt"><input type="radio" name="q10" value="agronomo" /> Guanti da giardinaggio e una lente d’ingrandimento.</label>
+            <label class="opt"><input type="radio" name="q10" value="zoo" /> Guinzaglio e snack per animali.</label>
+            <label class="opt"><input type="radio" name="q10" value="biotec" /> Taccuino per appunti e una pipetta.</label>
           </div>
         </div>
 
@@ -190,13 +238,13 @@
   </section>
 </div>
 
-<!-- 1) Libreria QRCode.js (MIT, inline) -->
+<!-- QRCode.js inline -->
 <script>
 /*! qrcode.js v1.0 - MIT License - https://github.com/davidshimjs/qrcodejs */
-!function(o){function t(o){this.mode=0,this.data=o}function e(o,t){this.typeNumber=o,this.errorCorrectLevel=t,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function r(o,t){if(void 0==o.length)throw new Error(o.length+"/"+t);for(var e=0;e<o.length&&o[e]==0;)e++;this.num=new Array(o.length-e+t);for(var r=0;r<o.length-e;r++)this.num[r]=o[r+e]}function n(o,t){this.totalCount=o,this.dataCount=t}function i(){this.buffer=[],this.length=0}function s(){var t=!1,e=navigator.userAgent;return-1!=e.indexOf("iPhone")||-1!=e.indexOf("iPad")||-1!=e.indexOf("iPod")?t=!0:-1!=e.indexOf("Android")&&(t=!0),t}function h(o,t){this._el=o,this._htOption=t}t.prototype={getLength:function(o){return this.data.length},write:function(o){for(var t=0;t<this.data.length;t++)o.put(this.data.charCodeAt(t),8)}},e.prototype={addData:function(o){this.dataList.push(new t(o)),this.dataCache=null},isDark:function(o,t){if(null==this.modules||o<0||this.moduleCount<=o||t<0||this.moduleCount<=t)throw new Error(o+","+t);return this.modules[o][t]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(o,t){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++){this.modules[e]=new Array(this.moduleCount);for(var r=0;r<this.moduleCount;r++)this.modules[e][r]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(o,t),this.typeNumber>=7&&this.setupTypeNumber(o),null==this.dataCache&&(this.dataCache=e.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,t)},setupPositionProbePattern:function(o,t){for(var e=-1;e<=7;e++)if(!(o+e<=-1||this.moduleCount<=o+e))for(var r=-1;r<=7;r++)t+r<=-1||this.moduleCount<=t+r||(this.modules[o+e][t+r]=e>=0&&e<=6&&(0==r||6==r)||r>=0&&r<=6&&(0==e||6==e)||e>=2&&e<=4&&r>=2&&r<=4)},getBestMaskPattern:function(){for(var o=0,t=0,e=0;e<8;e++){this.makeImpl(!0,e);var r=u.getLostPoint(this);(0==e||o>r)&&(o=r,t=e)}return t},setupTimingPattern:function(){for(var o=8;o<this.moduleCount-8;o++)null==this.modules[o][6]&&(this.modules[o][6]=o%2==0),null==this.modules[6][o]&&(this.modules[6][o]=o%2==0)},setupPositionAdjustPattern:function(){for(var o=u.getPatternPosition(this.typeNumber),t=0;t<o.length;t++)for(var e=0;e<o.length;e++){var r=o[t],n=o[e];if(null==this.modules[r][n])for(var i=-2;i<=2;i++)for(var s=-2;s<=2;s++)this.modules[r+i][n+s]=-2==i||2==i||-2==s||2==s||0==i&&0==s}},setupTypeNumber:function(o){for(var t=u.getBCHTypeNumber(this.typeNumber),e=0;e<18;e++){var r=!o&&1==(t>>e&1);this.modules[Math.floor(e/3)][e%3+this.moduleCount-8-3]=r,this.modules[e%3+this.moduleCount-8-3][Math.floor(e/3)]=r}},setupTypeInfo:function(o,t){for(var e=u.getBCHTypeInfo(this.errorCorrectLevel<<3|t),r=0;r<15;r++){var n=!o&&1==(e>>r&1);r<6?this.modules[r][8]=n:r<8?this.modules[r+1][8]=n:this.modules[this.moduleCount-15+r][8]=n}for(r=0;r<15;r++){n=!o&&1==(e>>r&1);r<8?this.modules[8][this.moduleCount-r-1]=n:r<9?this.modules[8][15-r-1+1]=n:this.modules[8][15-r-1]=n}this.modules[this.moduleCount-8][8]=!o},mapData:function(o,t){for(var e=-1,r=this.moduleCount-1,n=7,i=0,a=this.moduleCount-1;a>0;a-=2)for(6==a&&a--;;){for(var s=0;s<2;s++)if(null==this.modules[r][a-s]){var h=!1;i<o.length&&(h=1==(o[i]>>>n&1)),u.getMask(t,r,a-s)&&(h=!h),this.modules[r][a-s]=h,n--,-1==n&&(i++,n=7)}if((r+=e)<0||this.moduleCount<=r){r-=e,e=-e;break}}}},e.PAD0=236,e.PAD1=17,e.createData=function(o,t,r){for(var i=n.getRSBlocks(o,t),a=new iClass,s=0;s<r.length;s++){var h=r[s];a.put(4,4),a.put(h.getLength(),u.getLengthInBits(4,o)),h.write(a)}for(var l=0,s=0;s<i.length;s++)l+=i[s].dataCount;if(a.getLengthInBits()>8*l)throw new Error("code length overflow. ("+a.getLengthInBits()+">"+8*l+")");for(a.getLengthInBits()+4<=8*l&&a.put(0,4);a.getLengthInBits()%8!=0;)a.putBit(!1);for(;!(a.getLengthInBits()>=8*l);)a.put(e.PAD0,8),a.getLengthInBits()>=8*l||a.put(e.PAD1,8);return e.createBytes(a,i)},e.createBytes=function(o,t){for(var e=0,r=0,n=0,i=0,a=new Array(t.length),s=new Array(t.length),h=0;h<t.length;h++){var l=t[h].dataCount,c=t[h].totalCount-l;r=Math.max(r,l),n=Math.max(n,c),a[h]=new Array(l);for(var d=0;d<a[h].length;d++)a[h][d]=255&o.buffer[d+i];i+=l;var f=u.getErrorCorrectPolynomial(c),m=new rClass(a[h],f.getLength()-1).mod(f);s[h]=new Array(f.getLength()-1);for(d=0;d<s[h].length;d++){var g=d+m.getLength()-s[h].length;s[h][d]=g>=0?m.getAt(g):0}e=Math.max(e,t[h].totalCount)}for(var v=new Array(e),p=0,d=0;d<r;d++)for(h=0;h<t.length;h++)d<a[h].length&&(v[p++]=a[h][d]);for(d=0;d<n;d++)for(h=0;h<t.length;h++)d<s[h].length&&(v[p++]=s[h][d]);return v};for(var u={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(o){for(var t=o<<10;u.getBCHDigit(t)-u.getBCHDigit(u.G15)>=0;)t^=u.G15<<u.getBCHDigit(t)-u.getBCHDigit(u.G15);return(o<<10|t)^u.G15_MASK},getBCHTypeNumber:function(o){for(var t=o<<12;u.getBCHDigit(t)-u.getBCHDigit(u.G18)>=0;)t^=u.G18<<u.getBCHDigit(t)-u.getBCHDigit(u.G18);return o<<12|t},getBCHDigit:function(o){for(var t=0;0!=o;)t++,o>>>=1;return t},getPatternPosition:function(o){return u.PATTERN_POSITION_TABLE[o-1]},getMask:function(o,t,e){switch(o){case 0:return(t+e)%2==0;case 1:return t%2==0;case 2:return e%3==0;case 3:return(t+e)%3==0;case 4:return(Math.floor(t/2)+Math.floor(e/3))%2==0;case 5:return t*e%2+t*e%3==0;case 6:return(t*e%3+(t+e)%2)%2==0;case 7:return((t+e)%3+(t*e)%2)%2==0;default:throw new Error("bad maskPattern:"+o)}},getErrorCorrectPolynomial:function(o){for(var t=new r([1],0),e=0;e<o;e++)t=t.multiply(new r([1,QRMath.gexp(e)],0));return t},getLengthInBits:function(o,t){if(1<=t&&t<10)switch(o){case 1:return 10;case 2:return 9;case 4:return 8;default:throw new Error("mode:"+o)}else if(t<27)switch(o){case 1:return 12;case 2:return 11;case 4:return 16;default:throw new Error("mode:"+o)}else if(t<41)switch(o){case 1:return 14;case 2:return 13;case 4:return 16;default:throw new Error("mode:"+o)}else throw new Error("type:"+t)},getLostPoint:function(o){for(var t=o.getModuleCount(),e=0,r=0;r<t;r++)for(var n=0;n<t;n++){for(var i=0,a=o.isDark(r,n),s=-1;s<=1;s++)if(!(r+s<0||t<=r+s))for(var h=-1;h<=1;h++)n+h<0||t<=n+h||0==s&&0==h||a==o.isDark(r+s,n+h)&&i++;i>5&&(e+=3+i-5)}for(r=0;r<t-1;r++)for(n=0;n<t-1;n++){var l=0;o.isDark(r,n)&&l++,o.isDark(r+1,n)&&l++,o.isDark(r,n+1)&&l++,o.isDark(r+1,n+1)&&l++,(0==l||4==l)&&(e+=3)}for(r=0;r<t;r++)for(n=0;n<t-6;n++)o.isDark(r,n)&&!o.isDark(r,n+1)&&o.isDark(r,n+2)&&o.isDark(r,n+3)&&o.isDark(r,n+4)&&!o.isDark(r,n+5)&&o.isDark(r,n+6)&&(e+=40);for(n=0;n<t;n++)for(r=0;r<t-6;r++)o.isDark(r,n)&&!o.isDark(r+1,n)&&o.isDark(r+2,n)&&o.isDark(r+3,n)&&o.isDark(r+4)&&!o.isDark(r+5)&&o.isDark(r+6)&&(e+=40);var c=0;for(n=0;n<t;n++)for(r=0;r<t;r++)o.isDark(r,n)&&c++;return e+=10*Math.abs(100*c/t/t-50)/5,e}};var QRMath={glog:function(o){if(o<1)throw new Error("glog("+o+")");return QRMath.LOG_TABLE[o]},gexp:function(o){for(;o<0;)o+=255;for(;o>=256;)o-=255;return QRMath.EXP_TABLE[o]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(var w=0;w<8;w++)QRMath.EXP_TABLE[w]=1<<w;for(w=8;w<256;w++)QRMath.EXP_TABLE[w]=QRMath.EXP_TABLE[w-4]^QRMath.EXP_TABLE[w-5]^QRMath.EXP_TABLE[w-6]^QRMath.EXP_TABLE[w-8];for(w=0;w<256;w++)QRMath.LOG_TABLE[QRMath.EXP_TABLE[w]]=w;r.prototype={get:function(o){return this.num[o]},getLength:function(){return this.num.length},multiply:function(o){for(var t=new Array(this.getLength()+o.getLength()-1),e=0;e<this.getLength();e++)for(var n=0;n<o.getLength();n++)t[e+n]^=QRMath.gexp(QRMath.glog(this.get(e))+QRMath.glog(o.get(n)));return new r(t,0)},mod:function(o){if(this.getLength()-o.getLength()<0)return this;for(var t=QRMath.glog(this.get(0))-QRMath.glog(o.get(0)),e=new Array(this.getLength()),n=0;n<this.getLength();n++)e[n]=this.get(n);for(n=0;n<o.getLength();n++)e[n]^=QRMath.gexp(QRMath.glog(o.get(n))+t);return new r(e,0).mod(o)}},n.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[4,33,9,1,34,10],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[8,44,20,1,45,21],[8,44,14,1,45,15],[4,133,107],[8,59,37,1,60,38],[11,36,16,5,37,17],[5,36,12,7,37,13],[5,134,108],[3,44,15,13,45,16],[15,43,19,2,44,20],[1,41,14,17,42,15],[17,50,22,1,51,23],[17,50,22,1,51,23],[11,36,16,7,37,17],[11,36,12,7,37,13]],i.prototype={get:function(o){return 1==(this.buffer[Math.floor(o/8)]>>>7-o%8&1)},put:function(o,t){for(var e=0;e<t;e++)this.putBit(1==(o>>>t-e-1&1))},getLengthInBits:function(){return this.length},putBit:function(o){this.buffer[this.length>>3]|=o?128>>>(this.length%8):0,this.length++}};function rClass(o,t){for(var e=0;e<o.length&&0==o[e];)e++;for(var n=new Array(o.length-e+t),i=0;i<o.length-e;i++)n[i]=o[i+e];this.num=n}rClass.prototype=r.prototype;function iClass(){this.buffer=[],this.length=0}iClass.prototype=i.prototype;function QRCodeGenerator(t){this._htOption=t,this._oQRCode=null,this._android=s(),this._el=null,this._canvas=null,this._img=null,this._bIsPainted=!1,this._el=t.el}QRCodeGenerator.prototype.draw=function(t){var e=this._htOption,r=this._oQRCode,n=this._el;if(this._htOption.useSVG){n.innerHTML=this.createSvgTag(r, this._htOption.colorDark, this._htOption.colorLight);}else{var i=n.tagName.toLowerCase();if("canvas"===i){this._canvas=n;var a=this._htOption.width;this._canvas.height=a,this._canvas.width=a}else{this._canvas=document.createElement("canvas"),this._canvas.width=this._htOption.width,this._canvas.height=this._htOption.width,n.innerHTML="",n.appendChild(this._canvas)}var h=this._canvas.getContext("2d");h.clearRect(0,0,this._htOption.width,this._htOption.height);var l=this._htOption.width/r.getModuleCount(),c=this._htOption.width/r.getModuleCount(),d=Math.round(l),f=Math.round(c);for(var m=0;m<r.getModuleCount();m++)for(var g=0;g<r.getModuleCount();g++){h.fillStyle=r.isDark(m,g)?this._htOption.colorDark:this._htOption.colorLight;var v=Math.ceil((g)*l),p=Math.ceil((m)*c);h.fillRect(v,p,d,f)}this._bIsPainted=!0}},QRCodeGenerator.prototype.createSvgTag=function(o,t,e){var r=o.getModuleCount(),n=1,i=[],a=e,s=t;i.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+this._htOption.width+'" height="'+this._htOption.width+'" viewBox="0 0 '+r+" "+r+'" preserveAspectRatio="xMinYMin meet">'),i.push('<rect width="100%" height="100%" fill="'+a+'"/>'),i.push('<g fill="'+s+'">');for(var h=0;h<r;h++)for(var l=0;l<r;l++)o.isDark(h,l)&&i.push("M"+l*n+","+h*n+" h1v1h-1z");return i.push("</g></svg>"),i.join("")};var QRCode=function(o,t){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:0,useSVG:!1},void 0!==t)for(var e in t)this._htOption[e]=t[e];"string"==typeof o&&(o=document.getElementById(o)),this._el=o,this._oQRCode=null,this._oDrawing=new QRCodeGenerator({el:this._el,width:this._htOption.width,height:this._htOption.height,colorDark:this._htOption.colorDark,colorLight:this._htOption.colorLight,useSVG:this._htOption.useSVG}),this.makeCode("")};QRCode.prototype.makeCode=function(o){this._oQRCode=new e(this._htOption.typeNumber,this._htOption.correctLevel),this._oQRCode.addData(o),this._oQRCode.make(),this._el.title=o,this._oDrawing.draw(this._oQRCode)},QRCode.CorrectLevel={L:1,M:0,Q:3,H:2};o.QRCode=QRCode})(window);
+!function(o){function t(o){this.mode=0,this.data=o}function e(o,t){this.typeNumber=o,this.errorCorrectLevel=t,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function r(o,t){if(void 0==o.length)throw new Error(o.length+"/"+t);for(var e=0;e<o.length&&o[e]==0;)e++;this.num=new Array(o.length-e+t);for(var r=0;r<o.length-e;r++)this.num[r]=o[r+e]}function n(o,t){this.totalCount=o,this.dataCount=t}function i(){this.buffer=[],this.length=0}function s(){var t=!1,e=navigator.userAgent;return-1!=e.indexOf("iPhone")||-1!=e.indexOf("iPad")||-1!=e.indexOf("iPod")?t=!0:-1!=e.indexOf("Android")&&(t=!0),t}function h(o,t){this._el=o,this._htOption=t}t.prototype={getLength:function(o){return this.data.length},write:function(o){for(var t=0;t<this.data.length;t++)o.put(this.data.charCodeAt(t),8)}},e.prototype={addData:function(o){this.dataList.push(new t(o)),this.dataCache=null},isDark:function(o,t){if(null==this.modules||o<0||this.moduleCount<=o||t<0||this.moduleCount<=t)throw new Error(o+","+t);return this.modules[o][t]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(o,t){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++){this.modules[e]=new Array(this.moduleCount);for(var r=0;r<this.moduleCount;r++)this.modules[e][r]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(o,t),this.typeNumber>=7&&this.setupTypeNumber(o),null==this.dataCache&&(this.dataCache=e.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,t)},setupPositionProbePattern:function(o,t){for(var e=-1;e<=7;e++)if(!(o+e<=-1||this.moduleCount<=o+e))for(var r=-1;r<=7;r++)t+r<=-1||this.moduleCount<=t+r||(this.modules[o+e][t+r]=e>=0&&e<=6&&(0==r||6==r)||r>=0&&r<=6&&(0==e||6==e)||e>=2&&e<=4&&r>=2&&r<=4)},getBestMaskPattern:function(){for(var o=0,t=0,e=0;e<8;e++){this.makeImpl(!0,e);var r=u.getLostPoint(this);(0==e||o>r)&&(o=r,t=e)}return t},setupTimingPattern:function(){for(var o=8;o<this.moduleCount-8;o++)null==this.modules[o][6]&&(this.modules[o][6]=o%2==0),null==this.modules[6][o]&&(this.modules[6][o]=o%2==0)},setupPositionAdjustPattern:function(){for(var o=u.getPatternPosition(this.typeNumber),t=0;t<o.length;t++)for(var e=0;e<o.length;e++){var r=o[t],n=o[e];if(null==this.modules[r][n])for(var i=-2;i<=2;i++)for(var s=-2;s<=2;s++)this.modules[r+i][n+s]=-2==i||2==i||-2==s||2==s||0==i&&0==s}},setupTypeNumber:function(o){for(var t=u.getBCHTypeNumber(this.typeNumber),e=0;e<18;e++){var r=!o&&1==(t>>e&1);this.modules[Math.floor(e/3)][e%3+this.moduleCount-8-3]=r,this.modules[e%3+this.moduleCount-8-3][Math.floor(e/3)]=r}},setupTypeInfo:function(o,t){for(var e=u.getBCHTypeInfo(this.errorCorrectLevel<<3|t),r=0;r<15;r++){var n=!o&&1==(e>>r&1);r<6?this.modules[r][8]=n:r<8?this.modules[r+1][8]=n:this.modules[this.moduleCount-15+r][8]=n}for(r=0;r<15;r++){n=!o&&1==(e>>r&1);r<8?this.modules[8][this.moduleCount-r-1]=n:r<9?this.modules[8][15-r-1+1]=n:this.modules[8][15-r-1]=n}this.modules[this.moduleCount-8][8]=!o},mapData:function(o,t){for(var e=-1,r=this.moduleCount-1,n=7,i=0,a=this.moduleCount-1;a>0;a-=2)for(6==a&&a--;;){for(var s=0;s<2;s++)if(null==this.modules[r][a-s]){var h=!1;i<o.length&&(h=1==(o[i]>>>n&1)),u.getMask(t,r,a-s)&&(h=!h),this.modules[r][a-s]=h,n--,-1==n&&(i++,n=7)}if((r+=e)<0||this.moduleCount<=r){r-=e,e=-e;break}}}},e.PAD0=236,e.PAD1=17,e.createData=function(o,t,r){for(var i=n.getRSBlocks(o,t),a=new iClass,s=0;s<r.length;s++){var h=r[s];a.put(4,4),a.put(h.getLength(),u.getLengthInBits(4,o)),h.write(a)}for(var l=0,s=0;s<i.length;s++)l+=i[s].dataCount;if(a.getLengthInBits()>8*l)throw new Error("code length overflow. ("+a.getLengthInBits()+">"+8*l+")");for(a.getLengthInBits()+4<=8*l&&a.put(0,4);a.getLengthInBits()%8!=0;)a.putBit(!1);for(;!(a.getLengthInBits()>=8*l);)a.put(e.PAD0,8),a.getLengthInBits()>=8*l||a.put(e.PAD1,8);return e.createBytes(a,i)},e.createBytes=function(o,t){for(var e=0,r=0,n=0,i=0,a=new Array(t.length),s=new Array(t.length),h=0;h<t.length;h++){var l=t[h].dataCount,c=t[h].totalCount-l;r=Math.max(r,l),n=Math.max(n,c),a[h]=new Array(l);for(var d=0;d<a[h].length;d++)a[h][d]=255&o.buffer[d+i];i+=l;var f=u.getErrorCorrectPolynomial(c),m=new rClass(a[h],f.getLength()-1).mod(f);s[h]=new Array(f.getLength()-1);for(d=0;d<s[h].length;d++){var g=d+m.getLength()-s[h].length;s[h][d]=g>=0?m.getAt(g):0}e=Math.max(e,t[h].totalCount)}for(var v=new Array(e),p=0,d=0;d<r;d++)for(h=0;h<t.length;h++)d<a[h].length&&(v[p++]=a[h][d]);for(d=0;d<n;d++)for(h=0;h<t.length;h++)d<s[h].length&&(v[p++]=s[h][d]);return v};for(var u={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(o){for(var t=o<<10;u.getBCHDigit(t)-u.getBCHDigit(u.G15)>=0;)t^=u.G15<<u.getBCHDigit(t)-u.getBCHDigit(u.G15);return(o<<10|t)^u.G15_MASK},getBCHTypeNumber:function(o){for(var t=o<<12;u.getBCHDigit(t)-u.getBCHDigit(u.G18)>=0;)t^=u.G18<<u.getBCHDigit(t)-u.getBCHDigit(u.G18);return o<<12|t},getBCHDigit:function(o){for(var t=0;0!=o;)t++,o>>>=1;return t},getPatternPosition:function(o){return u.PATTERN_POSITION_TABLE[o-1]},getMask:function(o,t,e){switch(o){case 0:return(t+e)%2==0;case 1:return t%2==0;case 2:return e%3==0;case 3:return(t+e)%3==0;case 4:return(Math.floor(t/2)+Math.floor(e/3))%2==0;case 5:return t*e%2+t*e%3==0;case 6:return(t*e%3+(t+e)%2)%2==0;case 7:return((t+e)%3+(t*e)%2)%2==0;default:throw new Error("bad maskPattern:"+o)}},getErrorCorrectPolynomial:function(o){for(var t=new r([1],0),e=0;e<o;e++)t=t.multiply(new r([1,QRMath.gexp(e)],0));return t},getLengthInBits:function(o,t){if(1<=t&&t<10)switch(o){case 1:return 10;case 2:return 9;case 4:return 8;default:throw new Error("mode:"+o)}else if(t<27)switch(o){case 1:return 12;case 2:return 11;case 4:return 16;default:throw new Error("mode:"+o)}else if(t<41)switch(o){case 1:return 14;case 2:return 13;case 4:return 16;default:throw new Error("mode:"+o)}else throw new Error("type:"+t)},getLostPoint:function(o){for(var t=o.getModuleCount(),e=0,r=0;r<t;r++)for(var n=0;n<t;n++){for(var i=0,a=o.isDark(r,n),s=-1;s<=1;s++)if(!(r+s<0||t<=r+s))for(var h=-1;h<=1;h++)n+h<0||t<=n+h||0==s&&0==h||a==o.isDark(r+s,n+h)&&i++;i>5&&(e+=3+i-5)}for(r=0;r<t-1;r++)for(n=0;n<t-1;n++){var l=0;o.isDark(r,n)&&l++,o.isDark(r+1,n)&&l++,o.isDark(r,n+1)&&l++,o.isDark(r+1,n+1)&&l++,(0==l||4==l)&&(e+=3)}for(r=0;r<t;r++)for(n=0;n<t-6;n++)o.isDark(r,n)&&!o.isDark(r,n+1)&&o.isDark(r,n+2)&&o.isDark(r,n+3)&&o.isDark(r,n+4)&&!o.isDark(r,n+5)&&o.isDark(r,n+6)&&(e+=40);for(n=0;n<t;n++)for(r=0;r<t-6;r++)o.isDark(r,n)&&!o.isDark(r+1,n)&&o.isDark(r+2,n)&&o.isDark(r+3,n)&&o.isDark(r+4)&&!o.isDark(r+5)&&o.isDark(r+6)&&(e+=40);var c=0;for(n=0;n<t;n++)for(r=0;r<t;r++)o.isDark(r,n)&&c++;return e+=10*Math.abs(100*c/t/t-50)/5,e}};var QRMath={glog:function(o){if(o<1)throw new Error("glog("+o+")");return QRMath.LOG_TABLE[o]},gexp:function(o){for(;o<0;)o+=255;for(;o>=256;)o-=255;return QRMath.EXP_TABLE[o]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(var w=0;w<8;w++)QRMath.EXP_TABLE[w]=1<<w;for(w=8;w<256;w++)QRMath.EXP_TABLE[w]=QRMath.EXP_TABLE[w-4]^QRMath.EXP_TABLE[w-5]^QRMath.EXP_TABLE[w-6]^QRMath.EXP_TABLE[w-8];for(w=0;w<256;w++)QRMath.LOG_TABLE[QRMath.EXP_TABLE[w]]=w;r.prototype={get:function(o){return this.num[o]},getLength:function(){return this.num.length},multiply:function(o){for(var t=new Array(this.getLength()+o.getLength()-1),e=0;e<this.getLength();e++)for(var n=0;n<o.getLength();n++)t[e+n]^=QRMath.gexp(QRMath.glog(this.get(e))+QRMath.glog(o.get(n)));return new r(t,0)},mod:function(o){if(this.getLength()-o.getLength()<0)return this;for(var t=QRMath.glog(this.get(0))-QRMath.glog(o.get(0)),e=new Array(this.getLength()),n=0;n<this.getLength();n++)e[n]=this.get(n);for(n=0;n<o.getLength();n++)e[n]^=QRMath.gexp(QRMath.glog(o.get(n))+t);return new r(e,0).mod(o)}},n.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[4,33,9,1,34,10],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[8,44,20,1,45,21],[8,44,14,1,45,15],[4,133,107],[8,59,37,1,60,38],[11,36,16,5,37,17],[5,36,12,7,37,13]],i.prototype={get:function(o){return 1==(this.buffer[Math.floor(o/8)]>>>7-o%8&1)},put:function(o,t){for(var e=0;e<t;e++)this.putBit(1==(o>>>t-e-1&1))},getLengthInBits:function(){return this.length},putBit:function(o){this.buffer[this.length>>3]|=o?128>>>(this.length%8):0,this.length++}};function rClass(o,t){for(var e=0;e<o.length&&0==o[e];)e++;for(var n=new Array(o.length-e+t),i=0;i<o.length-e;i++)n[i]=o[i+e];this.num=n}rClass.prototype=r.prototype;function iClass(){this.buffer=[],this.length=0}iClass.prototype=i.prototype;function QRCodeGenerator(t){this._htOption=t,this._oQRCode=null,this._android=s(),this._el=null,this._canvas=null,this._img=null,this._bIsPainted=!1,this._el=t.el}QRCodeGenerator.prototype.draw=function(t){var e=this._htOption,r=this._oQRCode,n=this._el;if(this._htOption.useSVG){n.innerHTML=this.createSvgTag(r, this._htOption.colorDark, this._htOption.colorLight);}else{var i=n.tagName.toLowerCase();if("canvas"===i){this._canvas=n;var a=this._htOption.width;this._canvas.height=a,this._canvas.width=a}else{this._canvas=document.createElement("canvas"),this._canvas.width=this._htOption.width,this._canvas.height=this._htOption.width,n.innerHTML="",n.appendChild(this._canvas)}var h=this._canvas.getContext("2d");h.clearRect(0,0,this._htOption.width,this._htOption.height);var l=this._htOption.width/r.getModuleCount(),c=this._htOption.width/r.getModuleCount(),d=Math.round(l),f=Math.round(c);for(var m=0;m<r.getModuleCount();m++)for(var g=0;g<r.getModuleCount();g++){h.fillStyle=r.isDark(m,g)?this._htOption.colorDark:this._htOption.colorLight;var v=Math.ceil((g)*l),p=Math.ceil((m)*c);h.fillRect(v,p,d,f)}this._bIsPainted=!0}},QRCodeGenerator.prototype.createSvgTag=function(o,t,e){var r=o.getModuleCount(),n=1,i=[],a=e,s=t;i.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+this._htOption.width+'" height="'+this._htOption.width+'" viewBox="0 0 '+r+" "+r+'" preserveAspectRatio="xMinYMin meet">'),i.push('<rect width="100%" height="100%" fill="'+a+'"/>'),i.push('<g fill="'+s+'">');for(var h=0;h<r;h++)for(var l=0;l<r;l++)o.isDark(h,l)&&i.push("M"+l*n+","+h*n+" h1v1h-1z");return i.push("</g></svg>"),i.join("")};var QRCode=function(o,t){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:0,useSVG:!1},void 0!==t)for(var e in t)this._htOption[e]=t[e];"string"==typeof o&&(o=document.getElementById(o)),this._el=o,this._oQRCode=null,this._oDrawing=new QRCodeGenerator({el:this._el,width:this._htOption.width,height:this._htOption.height,colorDark:this._htOption.colorDark,colorLight:this._htOption.colorLight,useSVG:this._htOption.useSVG}),this.makeCode("")};QRCode.prototype.makeCode=function(o){this._oQRCode=new e(this._htOption.typeNumber,this._htOption.correctLevel),this._oQRCode.addData(o),this._oQRCode.make(),this._el.title=o,this._oDrawing.draw(this._oQRCode)},QRCode.CorrectLevel={L:1,M:0,Q:3,H:2};o.QRCode=QRCode})(window);
 </script>
 
-<!-- 2) Wrapper QR -->
+<!-- Wrapper QR -->
 <script>
 function generateQRCode(elId, text, forceSVG){
   var el = document.getElementById(elId);
@@ -212,7 +260,6 @@ function generateQRCode(elId, text, forceSVG){
     });
     qr.makeCode(text);
   }catch(err){
-    // FALLBACK: immagine da servizio pubblico (richiede internet)
     var img = document.createElement('img');
     img.alt = 'QR code';
     img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(text);
@@ -221,12 +268,16 @@ function generateQRCode(elId, text, forceSVG){
 }
 </script>
 
-<!-- 3) Script dell’app -->
+<!-- App -->
 <script>
 (function(){
   var host = document.getElementById('host');
   var quiz = document.getElementById('quiz');
   var result = document.getElementById('result');
+
+  var titleEl = document.getElementById('mainTitle');
+  var subtitleEl = document.getElementById('mainSubtitle');
+
   var profileEl = document.getElementById('profile');
   var descEl = document.getElementById('desc');
   var form = document.getElementById('quizForm');
@@ -234,7 +285,7 @@ function generateQRCode(elId, text, forceSVG){
   var params = new URLSearchParams(location.search);
   var isQuizMode = params.get('mode') === 'quiz';
 
-  // Costruzione URL quiz robusta
+  // Costruisco URL per il QR
   var urlObj = new URL(window.location.href);
   urlObj.search = ''; urlObj.hash = '';
   var base = urlObj.toString().replace(/[#?]*$/, '');
@@ -244,88 +295,99 @@ function generateQRCode(elId, text, forceSVG){
   function hide(el){ el.style.display = 'none'; }
 
   if(isQuizMode){
+    // --- Intro richiesto SOLO nella pagina delle domande ---
+    titleEl.textContent = 'Che scienziato sei?';
+    subtitleEl.textContent = 'Il test divertente dell’IIS Bonfantini per scoprire il tuo profilo scientifico!';
     hide(host); show(quiz);
   }else{
+    // Pagina QR (host)
+    titleEl.textContent = 'Bonfa Orienta - Mini Quiz';
+    subtitleEl.textContent = '';
     var linkInput = document.getElementById('quizLink');
     linkInput.value = quizUrl;
     show(host);
     generateQRCode('qrcode', quizUrl);
   }
 
-  // Copia compatibile
-  document.getElementById('copyBtn').addEventListener('click', function(){
-    var text = document.getElementById('quizLink').value;
-    var btn = document.getElementById('copyBtn');
+  // Copia link affidabile
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var text = document.getElementById('quizLink').value;
+      var btn = copyBtn;
 
-    function copyViaClipboard(){
-      if(navigator.clipboard && window.isSecureContext){
-        return navigator.clipboard.writeText(text).then(function(){return true;}, function(){return false;});
+      function copyViaClipboard(){
+        if(navigator.clipboard && window.isSecureContext){
+          return navigator.clipboard.writeText(text).then(function(){return true;}, function(){return false;});
+        }
+        return Promise.resolve(false);
       }
-      return Promise.resolve(false);
-    }
+      function copyViaInput(){
+        var inp = document.getElementById('quizLink');
+        var wasRO = inp.hasAttribute('readonly');
+        if(wasRO) inp.removeAttribute('readonly');
+        inp.focus(); inp.select();
+        var ok = false;
+        try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
+        window.getSelection().removeAllRanges();
+        if(wasRO) inp.setAttribute('readonly','');
+        return ok;
+      }
+      function copyViaPrompt(){ window.prompt('Copia questo link (CTRL+C / ⌘C):', text); return true; }
 
-    function copyViaInput(){
-      var inp = document.getElementById('quizLink');
-      var wasRO = inp.hasAttribute('readonly');
-      if(wasRO) inp.removeAttribute('readonly');
-      inp.focus(); inp.select();
-      var ok = false;
-      try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
-      window.getSelection().removeAllRanges();
-      if(wasRO) inp.setAttribute('readonly','');
-      return ok;
-    }
-
-    function copyViaPrompt(){
-      window.prompt('Copia questo link (CTRL+C / ⌘C):', text);
-      return true;
-    }
-
-    copyViaClipboard().then(function(ok){
-      if(!ok) ok = copyViaInput();
-      if(!ok) ok = copyViaPrompt();
-      btn.textContent = 'Copiato!';
-      setTimeout(function(){ btn.textContent = 'Copia'; }, 1300);
+      copyViaClipboard().then(function(ok){
+        if(!ok) ok = copyViaInput();
+        if(!ok) ok = copyViaPrompt();
+        btn.textContent = 'Copiato!';
+        setTimeout(function(){ btn.textContent = 'Copia'; }, 1300);
+      });
     });
-  });
+  }
 
-  // Profili e punteggio (invariati)
+  // Profili aggiornati (nomi + descrizioni dal PDF)
   var PROFILE_MAP = {
-    chimico: {label:"Chimico", blurb:"Ti piace capire come la materia cambia e reagisce. Attento/a ai dettagli, curioso/a degli esperimenti."},
-    agronomo: {label:"Agronomo", blurb:"Ti interessano le piante coltivate, i suoli e l’acqua. Pratico/a e con occhio alla sostenibilità."},
-    naturalista: {label:"Naturalista", blurb:"Ami osservare gli ecosistemi e proteggere la biodiversità. Spirito d’osservazione e rispetto per la natura."},
-    biotec: {label:"Biotecnologo", blurb:"Ti affascinano i microrganismi, gli enzimi e i processi utili per alimenti e salute."},
-    zoo: {label:"Zoologo/Veterinario", blurb:"Hai attenzione per il benessere degli animali e ti incuriosisce il loro comportamento e la loro salute."}
+    chimico: {
+      label: "Il Chimico curioso",
+      blurb: "Vivi tra formule e reazioni! Ami capire come tutto si trasforma e sperimentare finché non ottieni il risultato perfetto. Il laboratorio è il tuo regno."
+    },
+    agronomo: {
+      label: "L’Agronomo verde",
+      blurb: "Hai un’anima ecologica e ami la natura in tutte le sue forme. Ti interessa come cresce la vita, dal seme alla tavola. Mani nella terra e testa tra le nuvole!"
+    },
+    zoo: {
+      label: "Il Veterinario dal cuore grande",
+      blurb: "Per te gli animali sono amici, non solo compagni di studio! Hai empatia, curiosità e voglia di aiutare chi non può parlare."
+    },
+    biotec: {
+      label: "Il Biotecnologo del futuro",
+      blurb: "Ami scoprire cosa si nasconde dentro le cellule e sogni un mondo in cui la scienza risolve problemi globali. Curioso, preciso e sempre un passo avanti!"
+    }
   };
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var data = new FormData(form);
 
-    for(var i=1;i<=5;i++){
+    // Controllo 10 domande
+    for(var i=1;i<=10;i++){
       if(!data.get('q'+i)){ alert('Rispondi a tutte le domande prima di consegnare.'); return; }
     }
 
-    var score = {chimico:0, agronomo:0, naturalista:0, biotec:0, zoo:0};
+    var score = {chimico:0, agronomo:0, biotec:0, zoo:0};
     var chosenOrder = [];
+
     function mapValue(v){
-      if(v==='chimico'||v==='agronomo'||v==='naturalista'||v==='biotec'||v==='zoo') return v;
+      if(v==='chimico'||v==='agronomo'||v==='biotec'||v==='zoo') return v;
       return null;
     }
 
-    for(var j=1;j<=5;j++){
+    for(var j=1;j<=10;j++){
       var key = mapValue(data.get('q'+j));
       if(key){ score[key]++; chosenOrder.push(key); }
     }
 
-    var total = score.chimico+score.agronomo+score.naturalista+score.biotec+score.zoo;
-    if(total===0){
-      profileEl.textContent = PROFILE_MAP.naturalista.label;
-      descEl.textContent = PROFILE_MAP.naturalista.blurb;
-      hide(quiz); show(result); window.scrollTo({top:0, behavior:'smooth'}); return;
-    }
-
-    var maxVal = Math.max(score.chimico, score.agronomo, score.naturalista, score.biotec, score.zoo);
+    // Determinazione profilo (con tie-break sull’ultima risposta scelta tra i candidati)
+    var maxVal = Math.max(score.chimico, score.agronomo, score.biotec, score.zoo);
     var candidates = [];
     for(var k in score){ if(score[k]===maxVal) candidates.push(k); }
 
@@ -335,8 +397,8 @@ function generateQRCode(elId, text, forceSVG){
     }
 
     var prof = PROFILE_MAP[bestKey];
-    profileEl.textContent = prof.label;
-    descEl.textContent = prof.blurb;
+    document.getElementById('profile').textContent = prof.label;
+    document.getElementById('desc').textContent = prof.blurb;
 
     hide(quiz); show(result); window.scrollTo({top:0, behavior:'smooth'});
   });
